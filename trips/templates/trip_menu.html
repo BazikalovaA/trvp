@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+{% extends "horizontal_menu.html" %}
+{% block title %}Главная страница{% endblock %}
+{% block content %}
+  <body>
+	<nav class="horizontal-menu plain">
+		<ul>
+			<li><a href="{{url_for('trip_bp.trips_index')}}">Назначенные рейсы</a></li>
+			<li><a href="{{url_for('trip_bp.dests_index')}}">Пункты назначения</a></li>
+			<li><a href="{{url_for('trip_bp.cargo_index')}}">Зарегистрированные грузы</a></li>
+            <li><a href="{{url_for('trip_bp.reg_destination')}}">Добавить пункт назначения</a></li>
+			<li><a href="{{url_for('trip_bp.reg_cargo')}}">Добавить груз</a></li>
+			<li><a href="{{url_for('trip_bp.reg_trip')}}">Добавить рейс</a></li>
+
+		</ul>
+	</nav>
+<div>{% block body%}{% endblock %}</div>
+  	</body>
+{% endblock %}
+</html>

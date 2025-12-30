@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+{% extends "query_menu.html" %}
+{% block title %}Суда в порту{% endblock %}
+{% block body %}
+<center>
+    {% if ships|length >0 %}
+    <div>
+    <h2>Суда, находящиеся в порту</h2>
+    <table class="table-ship">
+      <th>
+        <td>Корабль</td>
+        <td>Тип причала</td>
+        <td>Время прибытия</td>
+      </th>
+      {% for ship in ships %}
+      <tr>
+          <td></td>
+        <td>{{ship['name']}}</td>
+        <td>{{ship['type']}}</td>
+        <td>{{ship['enter_date']}}</td>
+      </tr>
+      {% endfor %}
+
+    </table>
+    </div>
+    {% else %}
+    <div>
+        <h2>
+            В порту нет судов
+        </h2>
+    </div>
+    {% endif %}
+  </center>
+{% endblock %}
+</html>

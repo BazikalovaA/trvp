@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+{% extends "reg_menu.html" %}
+{% block title %}Формирование бригады{% endblock %}
+{% block body %}
+
+<div class="team_div">
+  {{message}}
+  <form action="{{url_for('reg_ship_bp.reg_team_index')}}" method="post">
+    <h2 class="reg">Формирование бригады</h2
+    <br>
+    <label class="text-field__label" for="num">Номер бригады</label>
+    <input required class="num-field__input" name="number" id="num">
+    <label class="text-field__label" for="name_ship">Наименование корабля</label>
+    <select required class="select-input" id="name_ship" name="ship">
+      {% for ship in ships %}
+      <option value="{{ship['id_regs']}}">{{ship['name']}}</option>
+      {% endfor %}
+    </select>
+      <label class="text-field__label" for="start_date">Дата начала работ</label>
+      <input required type="date" id="start_date" name="start_date" />
+      <label class="text-field__label" for="finish_date">Дата окончания работ</label>
+      <input required type="date" id="finish_date" name="finish_date" />
+    <label class="text-field__label" for="hours">Количество отработанных часов</label>
+    <input required class="num-field__input" name="hours" id="hours">
+    <label class="text-field__label" for="name_ship">ФИО участников бригады</label>
+    <select required class="select-input-employee"  id="loaders" name="loaders" multiple="multiple">
+      {% for loader in loaders %}
+      <option value="{{loader['id_s']}}">{{loader['name']}}</option>
+      {% endfor %}
+    </select>
+    <input type="submit">
+  </form>
+</div>
+{% endblock %}
+</html>

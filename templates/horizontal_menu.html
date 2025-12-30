@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link href="{{url_for('static', filename='menu.css')}}" rel="stylesheet" type="text/css">
+  </head>
+  <title>{% block title %}{% endblock %}</title>
+  <body>
+	<nav class="horizontal-menu plain">
+		<ul>
+			<li><a href="{{url_for('main_page')}}">Главная страница</a></li>
+			{% if user_group=="operator" %}
+			<li><a href="{{url_for('query_bp.query_menu')}}">Работа с запросами</a></li>
+			<li><a href="{{url_for('reg_ship_bp.reg_menu')}}">Добавить запись</a></li>
+			{% endif %}
+			{% if user_group=="ruk" %}
+			<li><a href="{{url_for('rep_bp.report_index')}}">Работа с отчётами</a></li>
+			{% endif %}
+			{% if user_group=="buh" %}
+			<li><a href="{{url_for('rep_bp.create_report_index')}}">Работа с отчётами</a></li>
+			{% endif %}
+			{% if user_group=="loader" %}
+			<li><a href="{{url_for('query_bp.query_menu')}}">Работа с запросами</a></li>
+			{% endif %}
+			{% if in_session %}
+			<li><a href="{{url_for('exit_func')}}">Выход</a></li>
+			{% else %}
+			<li><a href="{{url_for('auth_bp.auth_index')}}">Войти</a></li>
+			{% endif %}
+
+		</ul>
+	</nav>
+<div id="content">{% block content %}{% endblock %}</div>
+  	</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+{% extends "trip_menu.html" %}
+{% block title %}Назначенные рейсы{% endblock %}
+{% block body %}
+<center>
+    {% if trips|length >0 %}
+    <div>
+    <h2>Назначенные рейсы</h2>
+    <table class="table-ship">
+      <th>
+        <td>Номер</td>
+        <td>Пункт назначения</td>
+        <td>Корабль</td>
+      </th>
+      {% for trip in trips %}
+      <tr>
+          <td></td>
+        <td>{{trip['trip']}}</td>
+        <td>{{trip['dest']}}</td>
+        <td>{{trip['boat']}}</td>
+      </tr>
+      {% endfor %}
+
+    </table>
+    </div>
+    {% else %}
+    <div>
+        <h2>
+            Нет назначенных рейсов
+        </h2>
+    </div>
+    {% endif %}
+  </center>
+{% endblock %}
+</html>

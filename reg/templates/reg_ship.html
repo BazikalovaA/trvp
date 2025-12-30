@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+{% extends "reg_menu.html" %}
+{% block title %}Регистрация захода в порт{% endblock %}
+{% block body %}
+<div class="reg_div">
+  {{message}}
+  <form action="{{url_for('reg_ship_bp.reg_ship_index')}}" method="post">
+    <h2 class="reg">Регистрация захода в порт</h2>
+    <label class="text-field__label" for="enter">Дата захода в порт</label>
+    <input required type="date" id="enter" name="enter_date" />
+    <br>
+    <br/>
+    <label class="text-field__label" for="name_ship">Наименование корабля</label>
+    <select required class="select-input" class="select-input" id="name_ship" name="ship">
+      {% for ship in ships %}
+      <option value="{{ship['id_ship']}}">{{ship['name']}}</option>
+      {% endfor %}
+    </select>
+    <label class="text-field__label" for="type_prichal">Тип причала</label>
+    <select required class="select-input" class="select-input" id="type_prichal" name="prichal">
+      {% for prichal in prichals %}
+      <option value="{{prichal['id_prichal']}}">{{prichal['type']}}</option>
+      {% endfor %}
+    </select>
+    <input type="submit">
+  </form>
+</div>
+{% endblock %}
+</html>

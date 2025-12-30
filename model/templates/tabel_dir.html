@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru">
+{% extends "query_menu.html" %}
+{% block title %}Список работ сотрудника{% endblock %}
+{% block body %}
+<div class="reg_div">
+  {{message}}
+  <form action="{{url_for('query_bp.tabel_dir_index')}}" method="post">
+    <h2 class="reg">Выбор сотрудника</h2>
+    <label class="text-field__label" for="user_id">ФИО и должность сотрудника</label>
+    <select required class="select-input-employee" id="user_id" name="id">
+      {% for e in employees %}
+      <option value="{{e['id_s']}}">{{e['name']}} {{e['job']}}</option>
+      {% endfor %}
+    </select>
+    <input type="submit">
+  </form>
+</div>
+{% endblock %}
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+{% extends "trip_menu.html" %}
+{% block title %}Регистрация груза на рейс{% endblock %}
+{% block body %}
+<div class="reg_div">
+
+  <form action="{{url_for('trip_bp.reg_cargo_trip')}}" method="post">
+    <h2 class="reg">Регистрация груза на рейс</h2>
+      <input type="hidden" name="idcargo" value="{{ idcargo }}">
+      <label class="text-field__label" for="trip">Номер рейса</label>
+    <select required class="select-input" id="trip" name="trip" onchange="toggleAutoTypeField()">
+      {% for trip in trips %}
+      <option value="{{trip['trip']}}">{{trip['trip']}}</option>
+      {% endfor %}
+    </select>
+    <br>
+    {{ message }}
+    <br>
+
+
+    <input type="submit">
+  </form>
+</div>
+{% endblock %}
+</html>

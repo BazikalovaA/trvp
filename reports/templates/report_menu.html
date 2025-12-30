@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+{% extends "horizontal_menu.html" %}
+{% block title %}Главная страница{% endblock %}
+{% block content %}
+  <body>
+	<nav class="horizontal-menu plain">
+		<ul>
+			{% if user_group=="buh" %}
+			<li><a href="{{url_for('rep_bp.create_report_index')}}">Создание отчёта по бригадам</a></li>
+			<li><a href="{{url_for('rep_bp.create_report_ship_index')}}">Создание отчёта по кораблям</a></li>
+			<li><a href="{{url_for('rep_bp.reports_all')}}">Список отчётов по бригадам</a></li>
+			<li><a href="{{url_for('rep_bp.reports_ship_all')}}">Список отчётов по кораблям</a></li>
+			{% endif %}
+			{% if user_group=="ruk" %}
+			<li><a href="{{url_for('rep_bp.reports_all')}}">Список отчётов по бригадам</a></li>
+			<li><a href="{{url_for('rep_bp.reports_ship_all')}}">Список отчётов по кораблям</a></li>
+			{% endif %}
+		</ul>
+	</nav>
+<div>{% block body%}{% endblock %}</div>
+  	</body>
+{% endblock %}
+</html>

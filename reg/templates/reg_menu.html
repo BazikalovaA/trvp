@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru">
+{% extends "horizontal_menu.html" %}
+{% block title %}Главная страница{% endblock %}
+{% block content %}
+  <body>
+	<nav class="horizontal-menu plain">
+		<ul>
+			<li><a href="{{url_for('reg_ship_bp.reg_ship_index')}}">Зарегистрировать корабль</a></li>
+			<li><a href="{{url_for('reg_ship_bp.reg_team_index')}}">Сформировать бригаду</a></li>
+		</ul>
+	</nav>
+<div>{% block body%}{% endblock %}</div>
+  	</body>
+{% endblock %}
+</html>

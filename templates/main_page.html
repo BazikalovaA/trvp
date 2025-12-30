@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="ru">
+{% extends "horizontal_menu.html" %}
+{% block title %}Главная страница{% endblock %}
+{% block content %}
+  <h2 style="text-align: center">
+    Вы авторизованы как {{user_group}}.
+  </h2>
+{% endblock %}
+</html>

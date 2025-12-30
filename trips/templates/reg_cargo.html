@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+{% extends "trip_menu.html" %}
+{% block title %}Регистрация груза{% endblock %}
+{% block body %}
+<div class="reg_div">
+  {{message}}
+  <form action="{{url_for('trip_bp.reg_cargo')}}" method="post">
+    <h2 class="reg">Регистрация груза</h2>
+    <label class="text-field__label" for="id">Номер</label>
+    <input required type="text" id="id" name="id" />
+    <br>
+    <br/>
+    <label class="text-field__label" for="name">Наименование груза</label>
+    <input required type="text" id="name" name="name" />
+    <label class="text-field__label" for="type">Тип</label>
+    <select required class="select-input" id="type" name="type" onchange="toggleAutoTypeField()">
+      {% for type in types %}
+      <option value="{{type['id']}}">{{type['type']}}</option>
+      {% endfor %}
+    </select>
+
+    <!-- Обертка для скрытия/показа всего блока -->
+    <div id="auto_type_wrapper" style="display: none;">
+      <label class="text-field__label" for="auto_type">Тип автомобиля</label>
+      <select class="select-input" id="auto_type" name="auto_type">
+        {% for type in auto_types %}
+        <option value="{{type['id']}}">{{type['type']}}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <input type="submit">
+  </form>
+</div>
+
+<script>
+// Функция для показа/скрытия поля выбора типа автомобиля
+function toggleAutoTypeField() {
+  const typeSelect = document.getElementById('type');
+  const selectedOptionText = typeSelect.options[typeSelect.selectedIndex].text;
+  const autoTypeWrapper = document.getElementById('auto_type_wrapper');
+  const autoTypeSelect = document.getElementById('auto_type');
+
+  // Проверяем, выбран ли тип "автомобиль"
+  if (selectedOptionText.toLowerCase() === 'автомобиль') {
+    // Показываем поле
+    autoTypeWrapper.style.display = 'block';
+    autoTypeSelect.required = true; // Делаем поле обязательным
+  } else {
+    // Скрываем поле
+    autoTypeWrapper.style.display = 'none';
+    autoTypeSelect.required = false; // Убираем обязательность
+    autoTypeSelect.value = ''; // Очищаем значение
+  }
+}
+
+// Запускаем функцию при загрузке страницы
+document.addEventListener('DOMContentLoaded', function() {
+  toggleAutoTypeField();
+});
+</script>
+
+{% endblock %}
+</html>

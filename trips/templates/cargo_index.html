@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+{% extends "trip_menu.html" %}
+{% block title %}Грузы{% endblock %}
+{% block body %}
+<center>
+    {% if cargos|length > 0 %}
+    <div>
+    <h2>Грузы</h2>
+    <table class="table-ship">
+      <thead>
+        <tr>
+          <th>Номер</th>
+          <th>Наименование</th>
+          <th>Тип</th>
+          <th>Тип автомобиля</th>
+          <th>Номер рейса</th>
+          <th>Действие</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for cargo in cargos %}
+        <tr>
+          <td>{{ cargo['idcargo'] }}</td>
+          <td>{{ cargo['name'] }}</td>
+          <td>{{ cargo['type'] }}</td>
+          <td>{{ cargo['auto_type'] }}</td>
+          <td>{{ cargo['trip'] }}</td>
+          <td>
+            <!-- Форма для передачи параметров -->
+            <form action="{{ url_for('trip_bp.reg_cargo_trip') }}" method="GET" style="display: inline;">
+              <!-- Скрытые поля с данными строки -->
+              <input type="hidden" name="idcargo" value="{{ cargo['idcargo'] }}">
+                <input type="hidden" name="trip" value="{{ cargo['trip'] }}">
+              <button type="submit" class="btn-edit">Изменить</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% else %}
+    <div>
+        <h2>Нет зарегистрированных грузов</h2>
+    </div>
+    {% endif %}
+</center>
+
+
+{% endblock %}
+</html>

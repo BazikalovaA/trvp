@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+{% extends "query_menu.html" %}
+{% block title %}Табель сотрудника{% endblock %}
+{% block body %}
+<center>
+    {% if tabel|length >0 %}
+    <div>
+    <h2>Табель работ</h2>
+    <table class="table-ship">
+      <th>
+        <td>Начало работ</td>
+        <td>Окончание работ</td>
+        <td>Количество фактически<br>отработанных часов</td>
+      </th>
+      {% for reg in tabel %}
+      <tr>
+          <td></td>
+        <td>{{reg['start_date']}}</td>
+        <td>{{reg['finish_date']}}</td>
+        <td>{{reg['hours']}}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    </div>
+    {% else %}
+    <div>
+        <h2>{{message}}</h2>
+    </div>
+    {% endif %}
+  </center>
+{% endblock %}
+</html>

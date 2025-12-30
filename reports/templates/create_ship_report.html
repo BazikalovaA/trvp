@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru">
+{% extends "report_menu.html" %}
+{% block title %}Создание отчёта по заходам в порт{% endblock %}
+{% block body %}
+<div class="reg_div">
+  <form action="{{url_for('rep_bp.create_report_ship_index')}}" method="post">
+    <h2 class="reg">Создание отчёта <br>по заходам в порт</h2>
+    <label class="text-field__label" for="mnth">Месяц создания отчёта</label>
+    <input required type="number" id="mnth" name="mnth">
+    <label class="text-field__label" for="yer">Год создания отчёта</label>
+    <input required type="number" id="yer" name="yer">
+    <br>
+      {{message}}
+      <br>
+    <input type="submit">
+  </form>
+</div>
+{% endblock %}
+</html>

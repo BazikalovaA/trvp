@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+{% extends "query_menu.html" %}
+{% block title %}Бригады сотрудника{% endblock %}
+{% block body %}
+<center>
+    {% if teams|length >0 %}
+    <div>
+    <h2>Бригады</h2>
+    <table class="table-ship">
+      <th>
+        <td>Номер бригады</td>
+        <td>Начало работ</td>
+        <td>Окончание работ</td>
+        <td>Количество фактически<br>отработанных часов</td>
+      </th>
+      {% for team in teams %}
+      <tr>
+          <td></td>
+        <td>{{team['number']}}</td>
+        <td>{{team['start_date']}}</td>
+        <td>{{team['finish_date']}}</td>
+        <td>{{team['hours']}}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    </div>
+    {% else %}
+    <div>
+    <h2>{{message}}</h2>
+    </div>
+    {% endif %}
+  </center>
+{% endblock %}
+</html>

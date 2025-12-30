@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+{% extends "report_menu.html" %}
+{% block title %}Детальный просмотр отчёта{% endblock %}
+{% block body %}
+<center>
+    {% if reports|length>0 %}
+    <div>
+    <h2>Детальный просмотр отчёта</h2>
+    <table class="table-ship">
+      <th>
+        <td>Наименование корабля</td>
+        <td>Дата захода в порт</td>
+      </th>
+      {% for report in reports %}
+      <tr>
+          <td></td>
+        <td>{{report['name']}}</td>
+        <td>{{report['enter_date']}}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    </div>
+    {% else %}
+    <div>
+    <h2>{{message}}</h2>
+    </div>
+    {% endif %}
+  </center>
+{% endblock %}
+</html>

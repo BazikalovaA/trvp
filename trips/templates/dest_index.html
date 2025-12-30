@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+{% extends "trip_menu.html" %}
+{% block title %}Пункты назначения{% endblock %}
+{% block body %}
+<center>
+    {% if trips|length >0 %}
+    <div>
+    <h2>Пункты назначения</h2>
+    <table class="table-ship">
+      <th>
+        <td>Номер</td>
+        <td>Пункт назначения</td>
+      </th>
+      {% for trip in trips %}
+      <tr>
+          <td></td>
+        <td>{{trip['iddestinations']}}</td>
+        <td>{{trip['name']}}</td>
+      </tr>
+      {% endfor %}
+
+    </table>
+    </div>
+    {% else %}
+    <div>
+        <h2>
+            Нет пунктов назначения
+        </h2>
+    </div>
+    {% endif %}
+  </center>
+{% endblock %}
+</html>

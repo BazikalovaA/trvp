@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+{% extends "report_menu.html" %}
+{% block title %}Список отчётов по заходам в порт{% endblock %}
+{% block body %}
+<center>
+    {% if reports|length>0 %}
+    <div>
+    <h2>Список отчётов по заходам в порт</h2>
+    <table class="table-ship">
+      <th>
+        <td>Номер месяца отчётного периода</td>
+        <td>Год отчётного периода</td>
+        <td>Общее количество заходов в порт</td>
+        <td>Подробное описание отчёта</td>
+      </th>
+      {% for report in reports %}
+      <tr>
+          <td></td>
+        <td>{{report['mnth']}}</td>
+        <td>{{report['yer']}}</td>
+        <td>{{report['cnt']}}</td>
+        <td class="table_report"><a style="color: #191970" href="{{url_for('rep_bp.report_ship_cur', Mnth=report['mnth'], Year=report['yer'])}}">Ссылка на отчёт</a></td>
+      </tr>
+      {% endfor %}
+    </table>
+    </div>
+    {% else %}
+    <div>
+    <h2>{{message}}</h2>
+    </div>
+    {% endif %}
+  </center>
+{% endblock %}
+</html>

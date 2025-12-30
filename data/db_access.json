@@ -1,0 +1,6 @@
+{
+  "operator": ["auth_bp", "reg_ship_bp", "query_bp.tabel_dir_index", "query_bp.teams_dir_index", "query_bp.teams_all_index", "query_bp.tabel_all_index", "query_bp.regs_index", "query_bp.query_menu", "trip_bp"],
+  "ruk": ["auth_bp", "rep_bp.reports_all", "rep_bp.report_cur", "rep_bp.reports_ship_all", "rep_bp.report_ship_cur"],
+  "loader": ["query_bp.tabel_index", "query_bp.teams_index", "query_bp.query_menu","auth_bp", "query_bp.regs_index"],
+  "buh": ["auth_bp", "rep_bp.create_report_index", "rep_bp.report_index", "rep_bp.reports_all", "rep_bp.create_report_ship_index", "rep_bp.reports_all", "rep_bp.report_cur", "rep_bp.reports_ship_all", "rep_bp.report_ship_cur"]
+}

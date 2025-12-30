@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+{% extends "trip_menu.html" %}
+{% block title %}Регистрация пункта назначения{% endblock %}
+{% block body %}
+<div class="reg_div">
+  {{message}}
+  <form action="{{url_for('trip_bp.reg_destination')}}" method="post">
+    <h2 class="reg">Регистрация пункта назначения</h2>
+      <label class="text-field__label" for="id">Номер пнукта назначения</label>
+    <input required type="text" id="id" name="id" />
+      <br>
+    <label class="text-field__label" for="name">Наименование пункта назначения</label>
+    <input required type="text" id="name" name="name" />
+    <br>
+    <br>
+
+
+    <input type="submit">
+  </form>
+</div>
+{% endblock %}
+</html>
